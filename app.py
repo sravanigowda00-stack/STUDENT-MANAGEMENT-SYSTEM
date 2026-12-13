@@ -1,9 +1,8 @@
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
+import os
 
 app = Flask(__name__)
-
-import os
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 DATABASE = os.path.join(BASE_DIR, "database.db")
@@ -34,6 +33,10 @@ def create_table():
 
     connection.commit()
     connection.close()
+
+
+# Create table when application starts
+create_table()
 
 
 # Home page
