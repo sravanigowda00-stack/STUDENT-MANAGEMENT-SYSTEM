@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student | EduManage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body><div class="main-content"><section class="form-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Edit Student Details</h2>
+            <p>Update the student information.</p>
+        </div>
+    </div>
+
+    <form method="POST" class="student-form">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" name="name" value="{{ student['name'] }}" required>
+        </div>
+
+        <div class="input-group">
+            <label>Roll Number</label>
+            <input type="text" name="roll" value="{{ student['roll'] }}" required>
+        </div>
+
+        <div class="input-group">
+            <label>Department</label>
+            <select name="department" required>
+                {% for dept in ['CSE', 'AIML', 'ECE', 'EEE', 'IT', 'Mechanical', 'Civil'] %}
+                <option value="{{ dept }}" {% if student['department'] == dept %}selected{% endif %}>
+                    {{ dept }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" name="email" value="{{ student['email'] }}" required>
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" value="{{ student['phone'] or '' }}">
+        </div>
+
+        <div class="input-group">
+            <label>Academic Year</label>
+            <select name="year" required>
+                {% for year in ['1st Year', '2nd Year', '3rd Year', '4th Year'] %}
+                <option value="{{ year }}" {% if student['year'] == year %}selected{% endif %}>
+                    {{ year }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="add-btn">Update Student</button>
+
+        <a href="/" class="edit-btn" style="text-align:center; padding:14px;">
+            Cancel and Go Back
+        </a>
+
+    </form>
+
+</section>
+
+</div></body>
+</html>
